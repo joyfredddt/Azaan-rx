@@ -128,20 +128,27 @@ function slugify(text) {
   );
 }
 
-function extractIframeSrc(rawInput) {
-  if (typeof rawInput !== 'string') return '';
+function extractIframeData(rawInput) {
+  if (typeof rawInput !== 'string') return { src: '', sandbox: '' };
   const trimmed = rawInput.trim();
-  if (!trimmed) return '';
+  if (!trimmed) return { src: '', sandbox: '' };
 
   if (trimmed.toLowerCase().includes('<iframe')) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(trimmed, 'text/html');
     const iframeEl = doc.querySelector('iframe');
     const srcAttr = iframeEl ? iframeEl.getAttribute('src') : '';
-    return sanitizeEmbedUrl(srcAttr || '');
+    const sandboxAttr = iframeEl ? iframeEl.getAttribute('sandbox') : '';
+    return {
+      src: sanitizeEmbedUrl(srcAttr || ''),
+      sandbox: sandboxAttr ? sandboxAttr.trim() : '',
+    };
   }
 
-  return sanitizeEmbedUrl(trimmed);
+  return {
+    src: sanitizeEmbedUrl(trimmed),
+    sandbox: '',
+  };
 }
 
 function sanitizeEmbedUrl(url) {
@@ -182,7 +189,7 @@ function normalizeGamesPayload(payload) {
     if (!item || typeof item !== 'object') return;
     const title = String(item.title || item.name || '').trim();
     const rawFrame = item.iframe || item.iframeUrl || item.src || item.url || '';
-    const iframeSrc = extractIframeSrc(rawFrame);
+    const { src: iframeSrc, sandbox: parsedSandbox } = extractIframeData(rawFrame);
 
     if (!title || !iframeSrc) return;
 
@@ -192,12 +199,18 @@ function normalizeGamesPayload(payload) {
     }
     usedIds.add(id);
 
+    const sandbox =
+      typeof item.sandbox === 'string' && item.sandbox.trim()
+        ? item.sandbox.trim()
+        : parsedSandbox;
+
     normalized.push({
       id,
       title,
       category: String(item.category || item.genre || 'Arcade').trim() || 'Arcade',
       description: String(item.description || '').trim(),
       iframeSrc,
+      sandbox,
       thumbnail: sanitizeImageUrl(item.thumbnail || item.image || item.cover || ''),
     });
   });
@@ -514,15 +527,18 @@ function renderPlayer() {
   dom.playerView.classList.toggle('is-theater', state.theaterMode);
   dom.playerTheaterBtn.textContent = state.theaterMode ? 'Exit Theater' : 'Theater Mode';
 
-  mountIframe(game.iframeSrc, game.title);
+  mountIframe(game.iframeSrc, game.title, game.sandbox);
 }
 
-function mountIframe(src, title) {
+function mountIframe(src, title, sandbox = '') {
   dom.iframeWrap.innerHTML = '';
   const iframe = document.createElement('iframe');
   iframe.className = 'game-iframe';
   iframe.src = src;
   iframe.title = `${title} game frame`;
+  if (sandbox) {
+    iframe.setAttribute('sandbox', sandbox);
+  }
   iframe.allow = 'autoplay; fullscreen; gamepad; clipboard-write';
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'no-referrer';
@@ -627,7 +643,7 @@ function bindEvents() {
 
   dom.playerReloadBtn.addEventListener('click', () => {
     if (state.activeGame) {
-      mountIframe(state.activeGame.iframeSrc, state.activeGame.title);
+      mountIframe(state.activeGame.iframeSrc, state.activeGame.title, state.activeGame.sandbox);
       showToast('Game frame reloaded');
     }
   });
