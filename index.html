@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azaan's Unblocked-Games</title>
+    <meta
+      name="description"
+      content="A fast, clean unblocked games portal powered by a JSON iframe catalog."
+    />
+    <meta property="og:title" content="Azaan's Unblocked-Games" />
+    <meta
+      property="og:description"
+      content="A fast, clean unblocked games portal powered by a JSON iframe catalog."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" role="banner">
+        <div class="topbar-inner">
+          <a href="#all" class="brand" id="brandLink">Azaan's Unblocked-Games</a>
+
+          <nav class="topnav" aria-label="Primary navigation">
+            <button type="button" class="nav-link is-active" data-view="all">
+              All Games
+            </button>
+            <button type="button" class="nav-link" data-view="favorites">
+              Favorites
+            </button>
+            <button type="button" class="nav-link" data-view="recent">
+              Recent
+            </button>
+          </nav>
+
+          <div class="topbar-action">
+            <button type="button" class="btn btn-primary" id="randomGameBtn" disabled>
+              Random Game
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <!-- Library View -->
+        <section id="libraryView" aria-label="Game catalog">
+          <div class="catalog-header">
+            <div class="catalog-heading-group">
+              <h1 class="page-title" id="viewHeading">Game Library</h1>
+              <p class="page-subtitle" id="viewSubtitle">
+                Browse and launch games loaded directly from your JSON iframe catalog.
+              </p>
+            </div>
+            <div class="catalog-summary" id="catalogSummary" aria-live="polite">
+              0 games
+            </div>
+          </div>
+
+          <div class="toolbar" id="catalogToolbar">
+            <div class="search-field">
+              <svg
+                class="search-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search games by title or genre..."
+                aria-label="Search games"
+              />
+              <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+            </div>
+
+            <div class="toolbar-controls">
+              <div
+                class="category-tabs"
+                id="categoryTabs"
+                role="tablist"
+                aria-label="Filter by category"
+              ></div>
+
+              <label class="sort-wrap" for="sortSelect">
+                <span class="sr-only">Sort games</span>
+                <select id="sortSelect" class="sort-select">
+                  <option value="default">Default Order</option>
+                  <option value="az">Title A–Z</option>
+                  <option value="za">Title Z–A</option>
+                  <option value="favorites">Favorites First</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="catalog-divider" aria-hidden="true"></div>
+
+          <div id="catalogBody" class="catalog-body" aria-live="polite"></div>
+        </section>
+
+        <!-- Player View -->
+        <section id="playerView" class="player-section" hidden aria-label="Game player">
+          <div class="player-bar">
+            <div class="player-left">
+              <button type="button" class="btn btn-ghost btn-sm" id="backToLibraryBtn">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+                Back to Library
+              </button>
+              <div class="player-meta">
+                <h1 class="player-title" id="playerTitle">Game</h1>
+                <span class="player-meta-sep" aria-hidden="true">·</span>
+                <span class="player-category" id="playerCategory">Arcade</span>
+              </div>
+            </div>
+
+            <div class="player-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="playerFavoriteBtn">
+                Favorite
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="playerReloadBtn">
+                Reload
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="playerTheaterBtn">
+                Theater Mode
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="playerFullscreenBtn">
+                Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <div class="player-stage" id="playerStage">
+            <div class="iframe-wrap" id="iframeWrap"></div>
+          </div>
+
+          <div class="player-footer-row">
+            <p class="player-description" id="playerDescription" hidden></p>
+            <span class="player-hint">Press Esc to return to library</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-copy">Azaan's Unblocked-Games · JSON Iframe Portal</p>
+          <div class="footer-actions">
+            <label class="cloak-control" for="cloakSelect">
+              <span class="cloak-label">Tab Cloak</span>
+              <select id="cloakSelect" class="cloak-select">
+                <option value="default">Azaan's Unblocked-Games</option>
+                <option value="docs">Untitled document - Google Docs</option>
+                <option value="drive">My Drive - Google Drive</option>
+                <option value="classroom">Classes</option>
+                <option value="wikipedia">Wikipedia</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

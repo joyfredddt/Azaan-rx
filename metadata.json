@@ -1,0 +1,6 @@
+{
+  "name": "Azaan's Unblocked-Games",
+  "description": "A fast, clean unblocked games portal powered by a JSON iframe catalog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
