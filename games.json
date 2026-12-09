@@ -38,5 +38,13 @@
     "description": "Face off in the iconic Sans boss fight simulator directly in your browser.",
     "iframe": "<iframe src=\"https://jcw87.github.io/c2-sans-fight/\" class=\"w-full h-full\" allowfullscreen=\"\" title=\"Undertale\" loading=\"eager\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock\" data-testid=\"iframe-game\" tabindex=\"0\"></iframe>",
     "thumbnail": "https://preview.redd.it/this-may-seem-like-a-dumb-question-but-what-is-up-with-the-v0-1evg7y5bbcyf1.jpeg?auto=webp&s=ce9c4c50bbe0f47293c8df0b1ae248e22f5026b3"
+  },
+  {
+    "id": "five-nights-at-freddys",
+    "title": "Five Nights at Freddy's",
+    "category": "Horror",
+    "description": "Survive the night shift watching the security cameras and doors at Freddy Fazbear's Pizza.",
+    "iframe": "<iframe class=\"game-iframe\" id=\"game-area\" src=\"https://play.1gdata.com/ursfa9sn/index.html\" allow=\"autoplay; fullscreen; focus-without-user-activation *; gamepad; keyboard-map *; accelerometer; gyroscope\" allowfullscreen=\"\"></iframe>",
+    "thumbnail": ""
   }
 ]
