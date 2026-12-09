@@ -23,7 +23,7 @@ const state = {
   favorites: new Set(),
   recent: [],
   activeGame: null,
-  theaterMode: false,
+  cssFullscreen: false,
 };
 
 const dom = {
@@ -47,8 +47,8 @@ const dom = {
   playerCategory: document.getElementById('playerCategory'),
   playerFavoriteBtn: document.getElementById('playerFavoriteBtn'),
   playerReloadBtn: document.getElementById('playerReloadBtn'),
-  playerTheaterBtn: document.getElementById('playerTheaterBtn'),
   playerFullscreenBtn: document.getElementById('playerFullscreenBtn'),
+  exitCssFullscreenBtn: document.getElementById('exitCssFullscreenBtn'),
   playerStage: document.getElementById('playerStage'),
   iframeWrap: document.getElementById('iframeWrap'),
   playerDescription: document.getElementById('playerDescription'),
@@ -553,8 +553,7 @@ function renderPlayer() {
     dom.playerDescription.hidden = true;
   }
 
-  dom.playerView.classList.toggle('is-theater', state.theaterMode);
-  dom.playerTheaterBtn.textContent = state.theaterMode ? 'Exit Theater' : 'Theater Mode';
+  syncFullscreenUI();
 
   mountIframe(game.iframeSrc, game.title, game.sandbox, game.allow);
 }
@@ -568,22 +567,85 @@ function mountIframe(src, title, sandbox = '', allow = '') {
   if (sandbox) {
     iframe.setAttribute('sandbox', sandbox);
   }
-  iframe.allow = allow || 'autoplay; fullscreen; gamepad; clipboard-write';
+  iframe.allow = allow || 'autoplay; fullscreen *; gamepad; clipboard-write';
   iframe.allowFullscreen = true;
+  iframe.setAttribute('allowfullscreen', '');
+  iframe.setAttribute('webkitallowfullscreen', '');
   iframe.referrerPolicy = 'no-referrer';
   dom.iframeWrap.appendChild(iframe);
 }
 
+function isNativeFullscreen() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function setCssFullscreen(enabled) {
+  state.cssFullscreen = Boolean(enabled);
+  dom.playerStage.classList.toggle('is-css-fullscreen', state.cssFullscreen);
+  dom.exitCssFullscreenBtn.hidden = !state.cssFullscreen;
+  document.body.style.overflow = state.cssFullscreen ? 'hidden' : '';
+  syncFullscreenUI();
+}
+
+function syncFullscreenUI() {
+  const active = isNativeFullscreen() || state.cssFullscreen;
+  dom.playerFullscreenBtn.textContent = active ? 'Exit Fullscreen' : 'Fullscreen';
+}
+
+async function enterFullscreen() {
+  const iframe = dom.iframeWrap.querySelector('iframe');
+  const candidates = [iframe, dom.playerStage].filter(Boolean);
+
+  for (const el of candidates) {
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (typeof req === 'function') {
+      try {
+        await req.call(el);
+        if (iframe && typeof iframe.focus === 'function') {
+          iframe.focus();
+        }
+        syncFullscreenUI();
+        return;
+      } catch {
+        // Try next candidate or CSS fallback
+      }
+    }
+  }
+
+  setCssFullscreen(true);
+  if (iframe && typeof iframe.focus === 'function') {
+    iframe.focus();
+  }
+}
+
+async function exitAnyFullscreen() {
+  if (isNativeFullscreen()) {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (typeof exit === 'function') {
+      try {
+        await exit.call(document);
+      } catch {
+        // Ignore
+      }
+    }
+  }
+  if (state.cssFullscreen) {
+    setCssFullscreen(false);
+  }
+  syncFullscreenUI();
+}
+
 function launchGame(game) {
   state.activeGame = game;
+  setCssFullscreen(false);
   recordRecent(game.id);
   render();
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function closePlayer() {
+  exitAnyFullscreen();
   state.activeGame = null;
-  state.theaterMode = false;
   dom.iframeWrap.innerHTML = '';
   render();
 }
@@ -607,8 +669,8 @@ function toggleFavorite(gameId) {
 }
 
 function setView(viewName) {
+  exitAnyFullscreen();
   state.activeGame = null;
-  state.theaterMode = false;
   dom.iframeWrap.innerHTML = '';
   state.view = viewName;
   render();
@@ -682,23 +744,20 @@ function bindEvents() {
     }
   });
 
-  dom.playerTheaterBtn.addEventListener('click', () => {
-    state.theaterMode = !state.theaterMode;
-    dom.playerView.classList.toggle('is-theater', state.theaterMode);
-    dom.playerTheaterBtn.textContent = state.theaterMode ? 'Exit Theater' : 'Theater Mode';
-  });
-
-  dom.playerFullscreenBtn.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else if (dom.playerStage.requestFullscreen) {
-        await dom.playerStage.requestFullscreen();
-      }
-    } catch {
-      showToast('Fullscreen unavailable in this browser frame');
+  dom.playerFullscreenBtn.addEventListener('click', () => {
+    if (isNativeFullscreen() || state.cssFullscreen) {
+      exitAnyFullscreen();
+    } else {
+      enterFullscreen();
     }
   });
+
+  dom.exitCssFullscreenBtn.addEventListener('click', () => {
+    exitAnyFullscreen();
+  });
+
+  document.addEventListener('fullscreenchange', syncFullscreenUI);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
 
   dom.cloakSelect.addEventListener('change', (e) => {
     const key = e.target.value;
@@ -724,8 +783,12 @@ function bindEvents() {
         e.preventDefault();
         dom.searchInput.focus();
       }
-    } else if (e.key === 'Escape' && state.activeGame && !document.fullscreenElement) {
-      closePlayer();
+    } else if (e.key === 'Escape' && state.activeGame && !isNativeFullscreen()) {
+      if (state.cssFullscreen) {
+        setCssFullscreen(false);
+      } else {
+        closePlayer();
+      }
     }
   });
 }

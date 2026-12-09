@@ -150,9 +150,6 @@
               <button type="button" class="btn btn-ghost btn-sm" id="playerReloadBtn">
                 Reload
               </button>
-              <button type="button" class="btn btn-ghost btn-sm" id="playerTheaterBtn">
-                Theater Mode
-              </button>
               <button type="button" class="btn btn-primary btn-sm" id="playerFullscreenBtn">
                 Fullscreen
               </button>
@@ -160,6 +157,14 @@
           </div>
 
           <div class="player-stage" id="playerStage">
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm exit-css-fullscreen-btn"
+              id="exitCssFullscreenBtn"
+              hidden
+            >
+              Exit Fullscreen
+            </button>
             <div class="iframe-wrap" id="iframeWrap"></div>
           </div>
 

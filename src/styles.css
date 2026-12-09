@@ -662,6 +662,7 @@ body {
 }
 
 .player-stage {
+  position: relative;
   background-color: #05070b;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -677,10 +678,39 @@ body {
   background-color: #05070b;
 }
 
-.player-section.is-theater .iframe-wrap {
-  aspect-ratio: auto;
-  height: calc(100vh - 210px);
+.player-stage:fullscreen,
+.player-stage:-webkit-full-screen,
+.player-stage.is-css-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background-color: #000;
+}
+
+.player-stage.is-css-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.player-stage:fullscreen .iframe-wrap,
+.player-stage:-webkit-full-screen .iframe-wrap,
+.player-stage.is-css-fullscreen .iframe-wrap {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
   max-height: none;
+  aspect-ratio: auto;
+}
+
+.exit-css-fullscreen-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 110;
+  background-color: rgba(19, 24, 34, 0.9);
+  backdrop-filter: blur(8px);
 }
 
 .game-iframe {
