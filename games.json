@@ -5,6 +5,14 @@
     "category": "Sports",
     "description": "Tap or click to bounce the basketball cleanly through each hoop.",
     "iframe": "<iframe id=\"innerFrame\" name=\"innerFrame\" sandbox=\"allow-scripts allow-popups allow-forms allow-same-origin allow-popups-to-escape-sandbox allow-downloads allow-storage-access-by-user-activation\" frameborder=\"0\" allowfullscreen=\"\" src=\"https://dnrweqffuwjtx.cloudfront.net/games/2024/construct/311/basket-hoop/index.html\" style=\"overflow: auto;\"></iframe>",
-    "thumbnail": ""
+    "thumbnail": "https://play-lh.googleusercontent.com/t-S7X0DoRao6Mf4-6ZBoIQMGZEnBw3gYqkuzLl3aJwyfnpJceMPVc6dkpV56EWG41KQrInkhXMJeSSKZQivlIg"
+  },
+  {
+    "id": "minecraft",
+    "title": "Minecraft",
+    "category": "Sandbox",
+    "description": "Build, explore, and survive in a blocky sandbox world directly in your browser.",
+    "iframe": "<iframe class=\"game-iframe\" id=\"game-area\" src=\"https://onlinegamingspace.github.io/minecraft/\" allow=\"autoplay; fullscreen; focus-without-user-activation *; gamepad; keyboard-map *; accelerometer; gyroscope\" allowfullscreen=\"\"></iframe>",
+    "thumbnail": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Onboarding_Card-A_For-Beginners_600x600.jpg?v=1718742519476"
   }
 ]

@@ -5,7 +5,7 @@ const STORAGE_KEYS = {
 };
 
 const CLOAK_TITLES = {
-  default: "Azaan's Unblocked-Games",
+  default: "Azaan's rx",
   docs: 'Untitled document - Google Docs',
   drive: 'My Drive - Google Drive',
   classroom: 'Classes',
@@ -129,9 +129,9 @@ function slugify(text) {
 }
 
 function extractIframeData(rawInput) {
-  if (typeof rawInput !== 'string') return { src: '', sandbox: '' };
+  if (typeof rawInput !== 'string') return { src: '', sandbox: '', allow: '' };
   const trimmed = rawInput.trim();
-  if (!trimmed) return { src: '', sandbox: '' };
+  if (!trimmed) return { src: '', sandbox: '', allow: '' };
 
   if (trimmed.toLowerCase().includes('<iframe')) {
     const parser = new DOMParser();
@@ -139,15 +139,18 @@ function extractIframeData(rawInput) {
     const iframeEl = doc.querySelector('iframe');
     const srcAttr = iframeEl ? iframeEl.getAttribute('src') : '';
     const sandboxAttr = iframeEl ? iframeEl.getAttribute('sandbox') : '';
+    const allowAttr = iframeEl ? iframeEl.getAttribute('allow') : '';
     return {
       src: sanitizeEmbedUrl(srcAttr || ''),
       sandbox: sandboxAttr ? sandboxAttr.trim() : '',
+      allow: allowAttr ? allowAttr.trim() : '',
     };
   }
 
   return {
     src: sanitizeEmbedUrl(trimmed),
     sandbox: '',
+    allow: '',
   };
 }
 
@@ -172,7 +175,23 @@ function sanitizeEmbedUrl(url) {
 }
 
 function sanitizeImageUrl(url) {
-  return sanitizeEmbedUrl(url);
+  const clean = sanitizeEmbedUrl(url);
+  if (!clean) return '';
+
+  try {
+    const parsed = new URL(clean, window.location.origin);
+    if (
+      parsed.hostname.includes('google.') &&
+      parsed.pathname === '/imgres' &&
+      parsed.searchParams.get('imgurl')
+    ) {
+      return sanitizeEmbedUrl(parsed.searchParams.get('imgurl'));
+    }
+  } catch {
+    return clean;
+  }
+
+  return clean;
 }
 
 function normalizeGamesPayload(payload) {
@@ -189,7 +208,11 @@ function normalizeGamesPayload(payload) {
     if (!item || typeof item !== 'object') return;
     const title = String(item.title || item.name || '').trim();
     const rawFrame = item.iframe || item.iframeUrl || item.src || item.url || '';
-    const { src: iframeSrc, sandbox: parsedSandbox } = extractIframeData(rawFrame);
+    const {
+      src: iframeSrc,
+      sandbox: parsedSandbox,
+      allow: parsedAllow,
+    } = extractIframeData(rawFrame);
 
     if (!title || !iframeSrc) return;
 
@@ -204,6 +227,11 @@ function normalizeGamesPayload(payload) {
         ? item.sandbox.trim()
         : parsedSandbox;
 
+    const allow =
+      typeof item.allow === 'string' && item.allow.trim()
+        ? item.allow.trim()
+        : parsedAllow;
+
     normalized.push({
       id,
       title,
@@ -211,6 +239,7 @@ function normalizeGamesPayload(payload) {
       description: String(item.description || '').trim(),
       iframeSrc,
       sandbox,
+      allow,
       thumbnail: sanitizeImageUrl(item.thumbnail || item.image || item.cover || ''),
     });
   });
@@ -527,10 +556,10 @@ function renderPlayer() {
   dom.playerView.classList.toggle('is-theater', state.theaterMode);
   dom.playerTheaterBtn.textContent = state.theaterMode ? 'Exit Theater' : 'Theater Mode';
 
-  mountIframe(game.iframeSrc, game.title, game.sandbox);
+  mountIframe(game.iframeSrc, game.title, game.sandbox, game.allow);
 }
 
-function mountIframe(src, title, sandbox = '') {
+function mountIframe(src, title, sandbox = '', allow = '') {
   dom.iframeWrap.innerHTML = '';
   const iframe = document.createElement('iframe');
   iframe.className = 'game-iframe';
@@ -539,7 +568,7 @@ function mountIframe(src, title, sandbox = '') {
   if (sandbox) {
     iframe.setAttribute('sandbox', sandbox);
   }
-  iframe.allow = 'autoplay; fullscreen; gamepad; clipboard-write';
+  iframe.allow = allow || 'autoplay; fullscreen; gamepad; clipboard-write';
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'no-referrer';
   dom.iframeWrap.appendChild(iframe);
@@ -643,7 +672,12 @@ function bindEvents() {
 
   dom.playerReloadBtn.addEventListener('click', () => {
     if (state.activeGame) {
-      mountIframe(state.activeGame.iframeSrc, state.activeGame.title, state.activeGame.sandbox);
+      mountIframe(
+        state.activeGame.iframeSrc,
+        state.activeGame.title,
+        state.activeGame.sandbox,
+        state.activeGame.allow
+      );
       showToast('Game frame reloaded');
     }
   });
