@@ -567,7 +567,8 @@ function mountIframe(src, title, sandbox = '', allow = '') {
   if (sandbox) {
     iframe.setAttribute('sandbox', sandbox);
   }
-  iframe.allow = allow || 'autoplay; fullscreen *; gamepad; clipboard-write';
+  const allowList = allow || 'autoplay; fullscreen *; gamepad; clipboard-write';
+  iframe.allow = allowList.includes('fullscreen') ? allowList : `${allowList}; fullscreen *`;
   iframe.allowFullscreen = true;
   iframe.setAttribute('allowfullscreen', '');
   iframe.setAttribute('webkitallowfullscreen', '');

@@ -22,5 +22,21 @@
     "description": "Hit the arrow keys to the beat in classic Friday Night Funkin' rhythm battles.",
     "iframe": "<iframe id=\"iframehtml5\" width=\"100%\" height=\"100%\" src=\"https://game.fnfhub.net/26860/\" frameborder=\"0\" border=\"0\" scrolling=\"no\" class=\"iframe-default \" allowfullscreen=\"\"></iframe>",
     "thumbnail": "https://img.utdstc.com/icon/807/216/8072161110b1f6a2990a4baeb55eaaeab761fc199d9c001c7b6623f4cf8c6eb7:600"
+  },
+  {
+    "id": "deltarune",
+    "title": "Deltarune",
+    "category": "RPG",
+    "description": "Embark on a story-driven RPG adventure through the Dark World.",
+    "iframe": "<iframe src=\"https://mollomm1.github.io/test/\" class=\"w-full h-full\" allowfullscreen=\"\" title=\"Deltarune\" loading=\"eager\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock\" data-testid=\"iframe-game\" tabindex=\"0\"></iframe>",
+    "thumbnail": "https://deltarune.com/assets/images/key-art.gif"
+  },
+  {
+    "id": "sans-fight-simulator",
+    "title": "Sans Fight Simulator",
+    "category": "RPG",
+    "description": "Face off in the iconic Sans boss fight simulator directly in your browser.",
+    "iframe": "<iframe src=\"https://jcw87.github.io/c2-sans-fight/\" class=\"w-full h-full\" allowfullscreen=\"\" title=\"Undertale\" loading=\"eager\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock\" data-testid=\"iframe-game\" tabindex=\"0\"></iframe>",
+    "thumbnail": "https://preview.redd.it/this-may-seem-like-a-dumb-question-but-what-is-up-with-the-v0-1evg7y5bbcyf1.jpeg?auto=webp&s=ce9c4c50bbe0f47293c8df0b1ae248e22f5026b3"
   }
 ]
