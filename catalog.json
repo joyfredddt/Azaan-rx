@@ -8,14 +8,6 @@
     "thumbnail": "https://play-lh.googleusercontent.com/t-S7X0DoRao6Mf4-6ZBoIQMGZEnBw3gYqkuzLl3aJwyfnpJceMPVc6dkpV56EWG41KQrInkhXMJeSSKZQivlIg"
   },
   {
-    "id": "minecraft",
-    "title": "Minecraft",
-    "category": "Sandbox",
-    "description": "Build, explore, and survive in a blocky sandbox world directly in your browser.",
-    "iframe": "<iframe class=\"game-iframe\" id=\"game-area\" src=\"https://onlinegamingspace.github.io/minecraft/\" allow=\"autoplay; fullscreen; focus-without-user-activation *; gamepad; keyboard-map *; accelerometer; gyroscope\" allowfullscreen=\"\"></iframe>",
-    "thumbnail": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Onboarding_Card-A_For-Beginners_600x600.jpg?v=1718742519476"
-  },
-  {
     "id": "friday-night-funkin",
     "title": "Friday Night Funkin'",
     "category": "Rhythm",
@@ -54,5 +46,29 @@
     "description": "Face Sonic.exe in the Confronting Yourself Remastered Friday Night Funkin' rhythm mod.",
     "iframe": "<iframe class=\"game-iframe\" id=\"game-area\" src=\"https://game.fnfhub.net/23990/\" allow=\"autoplay; fullscreen; focus-without-user-activation *; gamepad; keyboard-map *; accelerometer; gyroscope\" allowfullscreen=\"\"></iframe>",
     "thumbnail": "https://i.scdn.co/image/ab67616d00001e029f8964ba410df14827ccc5d7"
+  },
+  {
+    "id": "roaring-knight-simulator",
+    "title": "Roaring Knight Simulator",
+    "category": "RPG",
+    "description": "Battle the Roaring Knight in this Deltarune-inspired boss fight simulator.",
+    "iframe": "<iframe class=\"w-full h-full border-0\" allow=\"autoplay; fullscreen; gamepad; picture-in-picture\" src=\"https://kristenblackburnvolleyballcamps.com/fruit/roaring-knight-simulator/index.html\"></iframe>",
+    "thumbnail": "https://static.wikia.nocookie.net/deltarune/images/7/7b/TheRoaringKnightDeltarune.webp/revision/latest/thumbnail/width/360/height/360?cb=20250611162608"
+  },
+  {
+    "id": "fnf-bang-bang",
+    "title": "FNF: Bang Bang",
+    "category": "Rhythm",
+    "description": "Hit the notes to the beat in the FNF Bang Bang rhythm mod.",
+    "iframe": "<iframe class=\"w-full h-full border-0\" allow=\"autoplay; fullscreen; gamepad; picture-in-picture\" src=\"https://kristenblackburnvolleyballcamps.com/fruit/fnf-bang-bang/index.html\"></iframe>",
+    "thumbnail": "https://i.scdn.co/image/ab67616d00001e027682653336bc8d096044aa2c"
+  },
+  {
+    "id": "minecraft",
+    "title": "Minecraft",
+    "category": "Sandbox",
+    "description": "Play Minecraft in your browser with the full Eaglercraft Hub (1.8.8, 1.12.2, 1.5.2, Beta, Alpha, and custom clients).",
+    "iframe": "<iframe id=\"game-frame\" class=\"game-iframe\" title=\"Eaglercraft Hub\" allow=\"autoplay; fullscreen *; focus-without-user-activation *; gamepad; keyboard-map *; accelerometer; gyroscope; pointer-lock; clipboard-write\" allowfullscreen=\"\" src=\"https://yee.pages.dev/\"></iframe>",
+    "thumbnail": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Onboarding_Card-A_For-Beginners_600x600.jpg?v=1718742519476"
   }
 ]

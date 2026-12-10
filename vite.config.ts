@@ -10,7 +10,7 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets and root games.json into dist/ so relative URLs
+      // Copies src/assets and root catalog.json into dist/ so relative URLs
       // resolve in production builds and GitHub Pages deployments.
       {
         name: 'copy-unbundled-src-assets',
@@ -25,10 +25,10 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          const rootGames = path.resolve(__dirname, 'games.json');
-          const distGames = path.resolve(distDir, 'games.json');
-          if (fs.existsSync(distDir) && fs.existsSync(rootGames)) {
-            fs.copyFileSync(rootGames, distGames);
+          const rootCatalog = path.resolve(__dirname, 'catalog.json');
+          const distCatalog = path.resolve(distDir, 'catalog.json');
+          if (fs.existsSync(distDir) && fs.existsSync(rootCatalog)) {
+            fs.copyFileSync(rootCatalog, distCatalog);
           }
         },
       },

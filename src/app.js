@@ -249,21 +249,41 @@ function normalizeGamesPayload(payload) {
 
 async function fetchGamesCatalog() {
   state.loadError = null;
+  const candidates = [
+    new URL('../catalog.json', import.meta.url).href,
+    './catalog.json',
+    'catalog.json',
+    '/catalog.json',
+    './public/catalog.json',
+  ];
+  const uniqueCandidates = [...new Set(candidates)];
+
+  let lastStatus = 0;
   try {
-    let response = await fetch('./games.json', { cache: 'no-store' });
-    if (!response.ok) {
-      response = await fetch('./public/games.json', { cache: 'no-store' });
+    for (const url of uniqueCandidates) {
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (response.ok) {
+          const data = await response.json();
+          state.games = normalizeGamesPayload(data);
+          state.loaded = true;
+          render();
+          return;
+        }
+        lastStatus = response.status;
+      } catch {
+        // Try next candidate URL
+      }
     }
-    if (!response.ok) {
-      throw new Error(`Could not load games.json (HTTP ${response.status})`);
-    }
-    const data = await response.json();
-    state.games = normalizeGamesPayload(data);
-    state.loaded = true;
+    throw new Error(
+      lastStatus
+        ? `Could not load catalog.json (HTTP ${lastStatus})`
+        : 'Could not load catalog.json'
+    );
   } catch (err) {
     state.games = [];
     state.loaded = true;
-    state.loadError = err instanceof Error ? err.message : 'Unable to read games.json';
+    state.loadError = err instanceof Error ? err.message : 'Unable to read catalog.json';
   }
   render();
 }
